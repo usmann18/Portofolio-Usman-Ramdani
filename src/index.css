@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --spidey-blue: #1648a6;
+    --spidey-dark-blue: #0f3478;
+    --spidey-deep-navy: #091c44;
+    --spidey-red: #e52521;
+    --spidey-dark-red: #b91c1c;
+    --spidey-yellow: #facc15;
+    --spidey-border: #000000;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--spidey-blue);
+    color: #ffffff;
+  }
+}
+
+.font-bungee {
+  font-family: 'Bungee', cursive;
+}
+
+.font-russo {
+  font-family: 'Russo One', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Comic drop shadows */
+.comic-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.comic-shadow {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.comic-shadow-lg {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.comic-shadow-xl {
+  box-shadow: 8px 8px 0px #000000;
+}
+
+.comic-shadow-red {
+  box-shadow: 4px 4px 0px #e52521;
+}
+
+.comic-shadow-blue {
+  box-shadow: 4px 4px 0px #091c44;
+}
+
+.comic-inset-shadow {
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.4);
+}
+
+/* Halftone and Spider-Web patterns */
+.halftone-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.halftone-bg-dark {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.halftone-bg-red {
+  background-image: radial-gradient(rgba(229, 37, 33, 0.25) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.spider-web-grid {
+  background-image: 
+    radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.15) 100%),
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Ribbon notched cut */
+.ribbon-banner {
+  clip-path: polygon(0% 0%, 100% 0%, 98% 50%, 100% 100%, 0% 100%, 2% 50%);
+}
+
+.ribbon-tag-left {
+  clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 50%);
+}
+
+.ribbon-tag-right {
+  clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+/* Comic diagonal slash */
+.comic-cut {
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 0% 100%);
+}
+
+/* Marquee Animations */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 25s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 25s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Radar scan */
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-sweep-anim {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Pulse glow */
+@keyframes spidey-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.05); }
+}
+
+.spidey-pulse-anim {
+  animation: spidey-pulse 2.5s ease-in-out infinite;
+}
+
+/* Floating bob */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-1.5deg); }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* Floating embers drift */
+@keyframes drift-up {
+  0% { transform: translateY(0) translateX(0) scale(0.9); opacity: 0.2; }
+  50% { transform: translateY(-30px) translateX(12px) scale(1.1); opacity: 0.8; }
+  100% { transform: translateY(-65px) translateX(-8px) scale(0.9); opacity: 0.2; }
+}
+
+.animate-drift {
+  animation: drift-up 6s ease-in-out infinite alternate;
+}
+
+/* Spider-Verse Glitch/Electric Shimmer */
+@keyframes spidey-glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+.animate-spidey-glitch {
+  animation: spidey-glitch 0.3s ease infinite;
+}
+
+/* Comic pop in */
+@keyframes comic-bubble-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+  50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2deg)) scale(1.04); }
+}
+
+.animate-comic-bob {
+  animation: comic-bubble-bob 5s ease-in-out infinite;
+}
+
+/* Searchlight beam sweep */
+@keyframes searchlight-sweep {
+  0% { transform: rotate(-35deg); }
+  50% { transform: rotate(35deg); }
+  100% { transform: rotate(-35deg); }
+}
+
+.animate-searchlight {
+  transform-origin: bottom center;
+  animation: searchlight-sweep 9s ease-in-out infinite;
+}
+
